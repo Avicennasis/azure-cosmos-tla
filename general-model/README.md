@@ -10,7 +10,7 @@ In this case, the happened-before relationship is defined via the use of "<" on 
 
 ![](2.png)
 
-The read operations (alongside with write operations) are recorded in `History` variable in order to capture a trace of global client operation history. The `History` trace is then used for checking for the five consistency levels, which are depicted at the end of the specification file.
+The read operations (alongside write operations) are recorded in `History` variable in order to capture a trace of global client operation history. The `History` trace is then used for checking for the five consistency levels, which are depicted at the end of the specification file.
 
 ![](3.png)
 

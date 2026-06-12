@@ -10,7 +10,7 @@ Inside the loop, on line 56, the client sends a write request to the item in the
 
 On line 60, the client proceeds to read from the database after its own write. The read request can be sent with one of five consistency levels supported by Cosmos DB: strong, bounded staleness, session, consistent prefix, and eventual. The client waits for the read reply on line 61, and, on line 62, the read reply is recorded in the `chistory` for proving/checking properties using the model checker.
 
-For completeness sake, we show the code for the send and receive macros. Each process has an inbox channel modeled as a FIFO queue, and processes communicate by appending to each other's FIFO channel queue. The receive operation removes the head of the channel and copies it to the `msg` variable. On line 3, we define the model parameters. The parameter `K` is used for configuring the bound on the bounded staleness.
+For completeness' sake, we show the code for the send and receive macros. Each process has an inbox channel modeled as a FIFO queue, and processes communicate by appending to each other's FIFO channel queue. The receive operation removes the head of the channel and copies it to the `msg` variable. On line 3, we define the model parameters. The parameter `K` is used for configuring the bound on the bounded staleness.
 
 ![](2.png)
 
@@ -32,7 +32,7 @@ The response to the session consistency based read is given such that it is not 
 
 The bounded staleness consistency based read is returned to be within K of the latest written value for the item at the database. In other words, the value is returned to be from _Len(Database)-K ..Len(Database)_. (The IF THEN statement guards for the case where the length of `Database` history is less than `K`.)
 
-Finally, strong consistency based read is return to the most recent value for the item.
+Finally, strong consistency based read is returned to the most recent value for the item.
 
 For model checking, we use the following invariants:
 
